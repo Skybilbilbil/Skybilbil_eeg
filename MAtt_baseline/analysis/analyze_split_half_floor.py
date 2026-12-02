@@ -117,7 +117,8 @@ def main(n_rep=30, seed=0):
         # 独立正态下 SD(half-diff)=sqrt(2)*SD(半样本);SD(全样本)=SD(半样本)/sqrt(2) => /2
         s_floor = s_noisy / 2.0
         ratio = s_obs / s_floor if s_floor > 0 else float('inf')
-        true_frac = float(np.sqrt(max(0.0, 1.0 - 1.0 / ratio ** 2))) if ratio > 1 else 0.0
+        true_variance_fraction = float(max(0.0, 1.0 - 1.0 / ratio ** 2)) if ratio > 1 else 0.0
+        true_sd_fraction = float(np.sqrt(true_variance_fraction))
         # n=9 的纯噪声极差期望 ≈ 3.06*SD (顺序统计量)
         span_obs = float(v.max() - v.min())
         span_noise = 3.0615 * s_floor
@@ -125,7 +126,8 @@ def main(n_rep=30, seed=0):
             observed_sd=round(s_obs, 4), split_half_sd_diff=round(s_noisy, 4),
             noise_floor_sd_at_full_n=round(s_floor, 4),
             ratio_between_over_floor=round(ratio, 2),
-            true_variance_fraction=round(true_frac, 3),
+            true_variance_fraction=round(true_variance_fraction, 3),
+            true_sd_fraction=round(true_sd_fraction, 3),
             observed_range=round(span_obs, 4),
             range_expected_from_noise_alone=round(span_noise, 4),
             range_excess_fraction=round(max(0.0, 1 - span_noise / span_obs), 3)
@@ -143,7 +145,7 @@ def main(n_rep=30, seed=0):
         json.dump(rep, fh, ensure_ascii=False, indent=1)
 
     print('\n===== 范围读数的劈半地板(n=%d 被试, %d 次重复, seed=%d) =====' % (len(VALID_SUBJECTS), n_rep, seed))
-    print('%-15s %8s %8s %8s %8s %9s %10s' % ('指标', '被试间SD', '劈半差SD', '地板SD', '比值', '真差占比', '噪声应得跨度'))
+    print('%-15s %8s %8s %8s %8s %9s %10s' % ('指标', '被试间SD', '劈半差SD', '地板SD', '比值', '真方差占比', '噪声应得跨度'))
     for k in METRICS:
         r = rows[k]
         print('%-15s %8.3f %8.3f %8.3f %8.2f %8.1f%% %10.3f   (实测跨度 %.3f)'

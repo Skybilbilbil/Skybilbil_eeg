@@ -19,8 +19,6 @@ BASE = HERE.parents[1]                      # = MAtt_baseline/
 R = BASE / 'results'
 OUT = R / '汇报材料'
 FIG = OUT / 'figs'
-MD = HERE / '项目成果汇报材料.md'
-DOCX = OUT / '项目成果汇报材料.docx'
 
 for _f in ('/mnt/c/Windows/Fonts/simhei.ttf', r'C:\Windows\Fonts\simhei.ttf'):
     if Path(_f).exists():

@@ -32,6 +32,7 @@ OPS = {
     'to': '→', 'rightarrow': '→', 'Rightarrow': '⇒', 'leftarrow': '←',
     'Leftarrow': '⇐', 'leftrightarrow': '↔', 'mapsto': '↦',
     'in': '∈', 'notin': '∉', 'subset': '⊂', 'subseteq': '⊆', 'cup': '∪',
+    'succ': '≻', 'prec': '≺', 'mid': '∣',
     'cap': '∩', 'forall': '∀', 'exists': '∃', 'infty': '∞', 'partial': '∂',
     'nabla': '∇', 'top': 'ᵀ', 'perp': '⊥', 'parallel': '∥', 'circ': '∘',
     'star': '⋆', 'ast': '∗', 'ldots': '…', 'cdots': '⋯', 'dots': '…',
@@ -203,6 +204,15 @@ class _P:
                 self.i = j + 1
             body = self.read_group()
             return _rad(body, deg)
+
+        if cmd in ('bar', 'overline'):
+            body = self.read_group()
+            return '<m:bar><m:barPr><m:pos m:val="top"/></m:barPr><m:e>' + body + '</m:e></m:bar>'
+
+        if cmd in ('tilde', 'hat'):
+            body = self.read_group()
+            character = '̃' if cmd == 'tilde' else '̂'
+            return '<m:acc><m:accPr><m:chr m:val="' + character + '"/></m:accPr><m:e>' + body + '</m:e></m:acc>'
 
         # 下括注 underbrace / 上括注 overbrace
         if cmd in ('underbrace', 'overbrace'):

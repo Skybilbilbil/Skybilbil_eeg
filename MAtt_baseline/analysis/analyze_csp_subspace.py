@@ -96,8 +96,8 @@ def main():
 
     # ---- 被试内模型的 conv1 权重:滤波器级最佳匹配 ----
     print('被试内 conv1 权重滤波器级最佳匹配 |cos|(22 维通道向量,每被试 22 个滤波器)')
-    paths = {3: 'results/profile_final/final_within_S3_best_acc.pt',
-             9: 'results/profile_final/final_within_S9_best_acc.pt'}
+    paths = {3: 'results/旧实验_E2R维数4_单种子/final_within_S3_best_acc.pt',
+             9: 'results/旧实验_E2R维数4_单种子/final_within_S9_best_acc.pt'}
     Wl = {}
     for s, p in paths.items():
         sd = torch.load(BASE / p, map_location='cpu', weights_only=True)

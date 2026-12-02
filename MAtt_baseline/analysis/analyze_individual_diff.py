@@ -9,7 +9,7 @@
     C  判别指标  -> 走 EA 后的 pkl(与模型输入一致)
     D  身份可分  -> 两边都算, 差值 = EA 白化本身注入的'身份签名'
 
-产出 results/individual_diff/: subject_table.csv/.json + features.npz
+产出 results/individual_diff/: subject_table.csv/.json
 纯 CPU; 不改模型、不训练。约 10 分钟(非 EA 需从 GDF 缓存重放 9 个被试)。
 """
 import sys, json, csv, time

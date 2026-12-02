@@ -30,8 +30,8 @@
 
 谱距离定义(本脚本): M 的 22 个特征值取 log 并升序排列, 两谱之间用 RMS 距离
       d(a, b) = sqrt( mean_k (log λ_k(a) − log λ_k(b))^2 )
-该度量对 M 的整体缩放不变(常数偏移在差分中抵消), 与项目其它处使用的
-Log-Euclidean 表示同源。
+各类信号共同经同一个可逆线性变换时，M的谱保持不变。
+单独缩放M会平移其log谱，跨谱RMS距离通常随之变化。
 
 纯 CPU; 只读 saved_data/ 的 EA pkl, 只写 results/rotation_invariance/。秒级。
 """

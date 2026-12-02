@@ -125,7 +125,7 @@ def main():
     save_visualization_data(net_acc, testloader, history, acc_acc, args, criterion='best_acc')
 
     # 保存结果（按数据集+被试命名，同被试运行覆盖）
-    results_dir = Path('./results')
+    results_dir = Path(args['model_path'])
     results_dir.mkdir(parents=True, exist_ok=True)
 
     with open(results_dir / f'{dataset}_sub{args["sub"]:03d}_best_loss_results.json', 'w') as f:

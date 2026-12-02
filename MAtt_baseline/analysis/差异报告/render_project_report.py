@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""把 `项目成果汇报材料.md` 渲染成 Word（复用 make_individual_diff_report.py 的渲染器）。"""
+"""将 build_report_md.py 生成的历史汇报渲染为 Word。"""
 import importlib.util, sys
 from pathlib import Path
 
@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent          # = analysis/差异报告/
 BASE = HERE.parents[1]                          # = MAtt_baseline/
 OUT = BASE / 'results' / '汇报材料'              # 大体积产物（图 + docx；results/ 被 gitignore）
 FIG = OUT / 'figs'
-MD = HERE / '项目成果汇报材料.md'
+MD = OUT / '项目成果汇报材料.md'
 DOCX = OUT / '项目成果汇报材料.docx'
 # 渲染器本体就在同目录（与另四份差异材料同级）
 GEN = HERE / 'make_individual_diff_report.py'
@@ -28,9 +28,4 @@ doc = gen.new_doc(u'项目成果汇报材料')
 gen.add_md(doc, rmd)
 gen.fit_check(doc, u'汇报材料')     # 排版自检（表格是否超宽等）
 doc.save(str(DOCX))
-# 同步一份到 analysis/差异报告/：与人读的差异材料同级，便于就地打开（*.docx 不进版本库）
-import shutil
-REL = HERE / '项目成果汇报材料.docx'
-shutil.copyfile(DOCX, REL)
 print('[OK]', DOCX, DOCX.stat().st_size, 'bytes')
-print('[OK]', REL)

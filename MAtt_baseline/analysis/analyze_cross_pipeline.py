@@ -14,6 +14,10 @@
                       + Conv2 时序动态滞后专项
 
 不重新训练，只加载已有 checkpoint 前向推理。
+
+⚠ 独立运行已失效：results/cross_pipeline/ 与 profile10_* ckpt 已不存在；
+本模块现仅作为库（FeatureRecorder 等 9 个符号）被 train_pair_with_recording.py
+与兄弟分析脚本 import。
 """
 
 import os, sys, json, time

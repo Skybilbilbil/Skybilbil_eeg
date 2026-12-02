@@ -1,7 +1,7 @@
 """A/B 结果分析: 窄带并联前端是否把低四人单独抬起"""
 import json, numpy as np
 from pathlib import Path
-B = Path("/mnt/d/EEG_Analysis/Riemannian_Trajectories/MAtt_baseline/results/narrowband_main")
+B = Path(__file__).resolve().parents[1] / "results" / "narrowband_main"
 base = json.load(open(B/"base.json", encoding="utf-8"))
 iaf  = json.load(open(B/"iaf.json",  encoding="utf-8"))
 LOW  = ["S02","S04","S05","S06"]

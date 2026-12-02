@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""把《黎曼几何与微分几何_算法数学原理讲义.md》转成排版精修过的 .docx。
+"""把《黎曼几何数学基础_从线性代数到流形.md》转成排版精修过的 .docx。
 
 与旧版的差别（用户要求"Word 里公式要好看"）：
   * 公式改成 **Word 原生公式 (OMML)**：真上下标、真分式、Cambria Math，
@@ -31,7 +31,7 @@ DST = HERE / '黎曼几何数学基础_从线性代数到流形.docx'
 SUBTITLE = 'mAtt / SPD 流形注意力的数学地基'
 PREPROCESS = None
 PAGES = None
-HEADER_TEXT = '黎曼几何与微分几何 · mAtt 算法数学原理讲义'   # {anchor: 页码}，由调用方在两遍渲染时注入   # 可选：读入 markdown 后、解析前调用的文本预处理函数
+HEADER_TEXT = '黎曼几何数学基础 · 从线性代数到流形'   # {anchor: 页码}，由调用方在两遍渲染时注入   # 可选：读入 markdown 后、解析前调用的文本预处理函数
 
 BT = chr(96)
 FENCE = BT * 3

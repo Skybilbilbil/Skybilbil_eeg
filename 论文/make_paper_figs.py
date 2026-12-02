@@ -68,7 +68,7 @@ def fig_ladder():
     ax.axhline(25, ls="--", c="k", lw=.8, alpha=.6); ax.text(len(rows) - .4, 26, "chance 25%", fontsize=7, ha="right")
     ax.set_xticks(x); ax.set_xticklabels(lab, rotation=20, ha="right")
     ax.set_ylabel("test accuracy (%)"); ax.set_ylim(0, 100)
-    ax.set_title("Shared readout ladder (same 253-d LE features; same test fold)", fontsize=9.5)
+    ax.set_title("Readout and representation comparisons (within-session)", fontsize=9.5)
     ax.legend(fontsize=7.5, loc="upper left", ncol=3)
 
     ax2 = axes[1]
@@ -83,7 +83,7 @@ def fig_ladder():
     ax2.text(min(np.array(pooled)[m]) - 2.5, 1.028, "identity saturated (1.000)", fontsize=7, color="gray", ha="left")
     ax2.set_xlabel("test accuracy (%)"); ax2.set_ylabel("identity purity (kNN k=9)")
     ax2.set_ylim(0.62, 1.07); ax2.set_xlim(min(np.array(pooled)[m]) - 3, max(np.array(pooled)[m]) + 4)
-    ax2.set_title("Accuracy vs. shared-ness", fontsize=9.5)
+    ax2.set_title("Accuracy vs. identity purity", fontsize=9.5)
     fig.tight_layout(); fig.savefig(OUT / "fig8_readout_ladder.png", bbox_inches="tight"); plt.close(fig)
     print("fig8 ok")
 
