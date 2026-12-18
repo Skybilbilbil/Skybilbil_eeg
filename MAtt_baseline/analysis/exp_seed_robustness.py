@@ -24,9 +24,7 @@ LOW, HIGH = [1, 3, 4, 5], [0, 2, 6, 7, 8]
 W = 0.70
 
 
-def grp(ps):
-    return (float(np.mean([ps[SUBJ[i]] for i in LOW])),
-            float(np.mean([ps[SUBJ[i]] for i in HIGH])))
+from _analysis_common import grp  # noqa: E402
 
 
 def score(p, y, sb):

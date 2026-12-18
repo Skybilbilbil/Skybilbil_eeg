@@ -42,11 +42,7 @@ ARGS = dict(dataset='bci2a', n_classes=4, d_attn_in=8, d_attn_out=8,
             local_radius=6, anchor_stride=None, n_heads=1, dropout=0.3)
 
 
-def cov_tn(x):
-    """x (B,C,T) -> 迹归一协方差 (B,C,C)"""
-    xc = x - x.mean(-1, keepdims=True)
-    C = np.einsum('bct,bet->bce', xc, xc) / xc.shape[-1]
-    return C * (C.shape[1] / np.trace(C, axis1=1, axis2=2)[:, None, None])
+from _analysis_common import cov_tn  # noqa: E402
 
 
 def spdvec(M):

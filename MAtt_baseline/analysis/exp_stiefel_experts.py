@@ -28,13 +28,11 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as Fn
-from scipy import io
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'MAtt_baseline'))
 sys.path.insert(0, str(ROOT / 'preprocess'))
 from utils.functions import build_matt_model                        # noqa: E402
-from alignment import compute_ea_matrix_from_numpy, apply_ea_to_numpy  # noqa: E402
 from mAtt.spd import SPDTransform                                    # noqa: E402
 from mAtt.optimizer import MixOptimizer                              # noqa: E402
 
@@ -67,23 +65,7 @@ class ExpertSPDTransform(nn.Module):
         return (a.unsqueeze(-1).unsqueeze(-1) * outs).sum(-3)
 
 
-def load_split():
-    per = []
-    for s in range(1, 10):
-        Xs, ys = [], []
-        for part, xk, yk in (('T', 'x_train', 'y_train'), ('E', 'x_test', 'y_test')):
-            m = io.loadmat(str(DATA / ('BCIC_S%02d_%s.mat' % (s, part))))
-            Xs.append(np.asarray(m[xk], dtype=np.float64))
-            ys.append(np.asarray(m[yk]).reshape(-1).astype(np.int64))
-        X = np.concatenate(Xs, 0)
-        H = apply_ea_to_numpy(X, compute_ea_matrix_from_numpy(X))
-        per.append((H[:288], ys[0], H[288:], ys[1]))
-    return per
-
-
-def grp(ps):
-    return (float(np.mean([ps[SUBJ[i]] for i in LOW])),
-            float(np.mean([ps[SUBJ[i]] for i in HIGH])))
+from _analysis_common import load_split, grp  # noqa: E402
 
 
 def gate_stats(net):

@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy import io, signal
+from scipy import io
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,26 +25,7 @@ LOW, HIGH = [1, 3, 4, 5], [0, 2, 6, 7, 8]
 WIN_OFF = (124, 562)
 
 
-def cov_tn(x):
-    xc = x - x.mean(-1, keepdims=True)
-    C = np.einsum('bct,bet->bce', xc, xc) / xc.shape[-1]
-    return C * (C.shape[1] / np.trace(C, axis1=1, axis2=2)[:, None, None])
-
-
-def logvec(C):
-    w, V = np.linalg.eigh(C.astype(np.float64))
-    w = np.maximum(w, 1e-12)
-    L = np.einsum('nij,nj,nkj->nik', V, np.log(w), V)
-    d = L.shape[-1]
-    iu = np.triu_indices(d)
-    v = L[:, iu[0], iu[1]].copy()
-    v[:, iu[0] != iu[1]] *= np.sqrt(2)
-    return v
-
-
-def bp(X, lo, hi, fs=128, order=4):
-    b, a = signal.butter(order, [lo / (fs / 2), hi / (fs / 2)], btype='band')
-    return signal.filtfilt(b, a, X, axis=-1)
+from _analysis_common import cov_tn, logvec, bp, grp  # noqa: E402
 
 
 def load_split():
@@ -62,11 +43,6 @@ def load_split():
         te.append((H[288:], yE))
     return (np.concatenate([p[0] for p in tr], 0), np.concatenate([p[1] for p in tr], 0),
             np.concatenate([p[0] for p in te], 0), np.concatenate([p[1] for p in te], 0))
-
-
-def grp(ps):
-    return (float(np.mean([ps[SUBJ[i]] for i in LOW])),
-            float(np.mean([ps[SUBJ[i]] for i in HIGH])))
 
 
 BANDS = [(4, 40), (8, 40), (8, 30), (4, 30), (6, 40), (8, 45), (10, 40), (4, 45), (7, 35)]

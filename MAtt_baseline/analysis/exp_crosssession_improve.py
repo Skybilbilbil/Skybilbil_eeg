@@ -21,13 +21,11 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as Fn
-from scipy import io
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'MAtt_baseline'))
 sys.path.insert(0, str(ROOT / 'preprocess'))
 from utils.functions import build_matt_model                       # noqa: E402
-from alignment import compute_ea_matrix_from_numpy, apply_ea_to_numpy  # noqa: E402
 
 DATA = ROOT / 'saved_data' / 'matt_official_data' / 'data' / 'BCICIV_2a_mat'
 OUT = ROOT / 'MAtt_baseline' / 'results' / 'crosssession_improve'
@@ -39,23 +37,7 @@ ARGS = dict(n_classes=4, d_attn_in=20, d_attn_out=18, local_radius=6,
             anchor_stride=None, n_heads=1, dropout=0.3, conv2_separable=False)
 
 
-def load_split():
-    per = []
-    for s in range(1, 10):
-        Xs, ys = [], []
-        for part, xk, yk in (('T', 'x_train', 'y_train'), ('E', 'x_test', 'y_test')):
-            m = io.loadmat(str(DATA / ('BCIC_S%02d_%s.mat' % (s, part))))
-            Xs.append(np.asarray(m[xk], dtype=np.float64))
-            ys.append(np.asarray(m[yk]).reshape(-1).astype(np.int64))
-        X = np.concatenate(Xs, 0)
-        H = apply_ea_to_numpy(X, compute_ea_matrix_from_numpy(X))
-        per.append((H[:288], ys[0], H[288:], ys[1]))
-    return per
-
-
-def grp(per):
-    return (float(np.mean([per[SUBJ[i]] for i in LOW])),
-            float(np.mean([per[SUBJ[i]] for i in HIGH])))
+from _analysis_common import load_split, grp  # noqa: E402
 
 
 def evaluate(net, Xte, yte, sub, rng):

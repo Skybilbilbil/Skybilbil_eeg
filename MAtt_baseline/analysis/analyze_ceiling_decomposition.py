@@ -37,10 +37,7 @@ MODELS = {'baseline': ('verify_samepool_70_15_15', 'verify70', 'in', False),
           'nbncw': ('nbncw_s42', 'nbncw42', 'bn', True)}
 
 
-def cov_tn(x):
-    xc = x - x.mean(-1, keepdims=True)
-    C = np.einsum('bct,bet->bce', xc, xc) / xc.shape[-1]
-    return C * (C.shape[1] / np.trace(C, axis1=1, axis2=2)[:, None, None])
+from _analysis_common import cov_tn  # noqa: E402
 
 
 def spdvec(M):

@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy import io, signal
+from scipy import io
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 from sklearn.model_selection import train_test_split
 
@@ -38,21 +38,7 @@ TASK_PKL = (375, 1126)      # pkl 250Hz: cue+1.5s -> 末尾(与 ceiling_decompos
 WIN_OFF = (124, 562)        # 官方模型同款输入窗 x[:,:,:,124:562]
 
 
-def cov_tn(x):
-    xc = x - x.mean(-1, keepdims=True)
-    C = np.einsum('bct,bet->bce', xc, xc) / xc.shape[-1]
-    return C * (C.shape[1] / np.trace(C, axis1=1, axis2=2)[:, None, None])
-
-
-def logvec(C):
-    w, V = np.linalg.eigh(C.astype(np.float64))
-    w = np.maximum(w, 1e-12)
-    L = np.einsum('nij,nj,nkj->nik', V, np.log(w), V)
-    d = L.shape[-1]
-    iu = np.triu_indices(d)
-    v = L[:, iu[0], iu[1]].copy()
-    v[:, iu[0] != iu[1]] *= np.sqrt(2)
-    return v
+from _analysis_common import cov_tn, logvec, group, bandpass  # noqa: E402
 
 
 def shared_lda(Ftr, ytr, Fte, yte, sub_te):
@@ -60,11 +46,6 @@ def shared_lda(Ftr, ytr, Fte, yte, sub_te):
     ok = clf.predict(Fte) == yte
     per = {SUBJ[i]: float(ok[sub_te == i].mean()) for i in range(9)}
     return float(ok.mean()), per
-
-
-def group(per):
-    return (float(np.mean([per[SUBJ[i]] for i in LOW])),
-            float(np.mean([per[SUBJ[i]] for i in HIGH])))
 
 
 def selfcheck_pkl():
@@ -95,11 +76,6 @@ def load_official():
         per.append((apply_ea_to_numpy(X, compute_ea_matrix_from_numpy(X)),
                     np.concatenate(ys, 0)))
     return per
-
-
-def bandpass(X, lo=8.0, hi=40.0, fs=128, order=4):
-    b, a = signal.butter(order, [lo / (fs / 2), hi / (fs / 2)], btype='band')
-    return signal.filtfilt(b, a, X, axis=-1)
 
 
 def arm(X, y, sub, tag):

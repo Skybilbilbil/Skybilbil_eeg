@@ -32,21 +32,7 @@ from utils.dataset import load_preprocessed_dataset, split_train_valid_test  # n
 OUT = BASE / 'results' / 'second_order_ceiling'
 
 
-def cov_tn(x):
-    xc = x - x.mean(-1, keepdims=True)
-    C = np.einsum('bct,bet->bce', xc, xc) / xc.shape[-1]
-    return C * (C.shape[1] / np.trace(C, axis1=1, axis2=2)[:, None, None])
-
-
-def logvec(C):
-    w, V = np.linalg.eigh(C.astype(np.float64))
-    w = np.maximum(w, 1e-12)
-    L = np.einsum('nij,nj,nkj->nik', V, np.log(w), V)
-    d = L.shape[-1]
-    iu = np.triu_indices(d)
-    v = L[:, iu[0], iu[1]].copy()
-    v[:, iu[0] != iu[1]] *= np.sqrt(2)
-    return v
+from _analysis_common import cov_tn, logvec  # noqa: E402
 
 
 def sos(band):
