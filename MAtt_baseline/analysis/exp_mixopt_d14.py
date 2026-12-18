@@ -28,13 +28,7 @@ ARGS = dict(n_classes=4, d_attn_in=20, d_attn_out=14, local_radius=6,
             anchor_stride=None, n_heads=1, dropout=0.3, conv2_separable=False)
 
 
-from _analysis_common import cov_tn, logvec, bp, load_split, grp  # noqa: E402
-
-
-def sc(ok, sb):
-    per = {SUBJ[i]: float(ok[sb == i].mean()) for i in range(9)}
-    lo, hi = grp(per)
-    return float(ok.mean()), lo, hi, per
+from _analysis_common import cov_tn, logvec, bp, load_split, sc4 as sc  # noqa: E402
 
 
 def main():

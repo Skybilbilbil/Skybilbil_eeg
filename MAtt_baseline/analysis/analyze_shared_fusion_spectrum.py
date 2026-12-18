@@ -10,7 +10,6 @@
 次要（描述性）：只校正深度族再按.7/.3融合经典。
 """
 import argparse
-import hashlib
 import itertools
 import json
 from pathlib import Path
@@ -36,8 +35,7 @@ TARGETS = ('fused', 'family')
 LOW = np.array([s in (2, 4, 5, 6) for s in SUBJECTS])
 
 
-def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+from _analysis_common import digest  # noqa: E402
 
 
 def write_json(path, value):

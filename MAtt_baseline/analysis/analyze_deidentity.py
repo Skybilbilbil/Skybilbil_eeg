@@ -37,17 +37,7 @@ TASK = ED.TASK
 SUBS = ['S%02d' % i for i in range(1, 10)]
 
 
-def spdvec(M):
-    iu = np.triu_indices(22)
-    v = M[iu].copy()
-    v[iu[0] != iu[1]] *= np.sqrt(2)
-    return v
-
-
-def le(A):
-    w, V = np.linalg.eigh(A.astype(np.float64))
-    w = np.maximum(w, 1e-12)
-    return np.stack([spdvec((V[i] * np.log(w[i])) @ V[i].T) for i in range(len(A))])
+from _analysis_common import spdvec22 as spdvec, le22 as le  # noqa: E402
 
 
 def plv_feats(Xe, chunk=256):

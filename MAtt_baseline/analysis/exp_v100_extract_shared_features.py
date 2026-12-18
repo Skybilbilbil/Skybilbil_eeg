@@ -1,7 +1,6 @@
 """Cache frozen v93 MAtt features and raw band-covariance features for v100 analyses."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -21,8 +20,7 @@ OLD = ROOT / "MAtt_baseline/results/shared_training_day"
 MOTOR = ROOT / "MAtt_baseline/results/motor_training_day"
 
 
-def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+from _analysis_common import digest  # noqa: E402
 
 
 def triu_multiplicity(dimension):

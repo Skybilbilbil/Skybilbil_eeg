@@ -22,8 +22,7 @@ CACHE = ROOT / "MAtt_baseline/results/v100_shared_features"
 PEOPLE = np.repeat(np.arange(9), 288)
 
 
-def nll(y, probability):
-    return float(-np.log(probability[np.arange(len(y)), y].clip(1e-15)).mean())
+from _analysis_common import nll  # noqa: E402
 
 
 def fit_temperature(score, y):

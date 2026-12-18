@@ -50,10 +50,7 @@ TASK_T0_SEC, TASK_T1_SEC = 1.0, 10.0
 
 
 # ---------- 数学原语 ----------
-def cov(seg):
-    """单试次协方差: (n, ch, T) -> (n, ch, ch)。去均值后 x^T x / T。"""
-    s = seg - seg.mean(axis=2, keepdims=True)
-    return np.einsum('nct,ndt->ncd', s, s) / seg.shape[-1]
+from _analysis_common import cov_seg as cov  # noqa: E402
 
 
 def logm_spd(C):

@@ -20,8 +20,7 @@ GAINS = np.linspace(0, 3, 61)
 PEOPLE_ALL = np.repeat(np.arange(9), 288)
 
 
-def nll(y, probability):
-    return float(-np.log(probability[np.arange(len(y)), y].clip(1e-15)).mean())
+from _analysis_common import nll  # noqa: E402
 
 
 def base_accuracy(labels, probability, people):

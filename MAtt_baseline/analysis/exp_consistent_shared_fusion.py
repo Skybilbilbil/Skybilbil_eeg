@@ -1,7 +1,6 @@
 """Train or replay the corrected shared model on the v25 seed-42 split."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -136,8 +135,7 @@ def predict(bundle, aligned_deep, p_classic, device):
     }
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+from _analysis_common import digest  # noqa: E402
 
 
 def source_hashes():

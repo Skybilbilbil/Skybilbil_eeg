@@ -33,13 +33,7 @@ RESAMPLE = 2
 T0_SEC, T1_SEC = 1.0, 10.0
 
 
-def le_feats(C):
-    C = C / (np.trace(C, axis1=1, axis2=2)[:, None, None] + 1e-30)
-    w, V = np.linalg.eigh(C)
-    w = np.clip(w, 1e-12, None)
-    L = (V * np.log(w)[:, None, :]) @ np.transpose(V, (0, 2, 1))
-    iu = np.triu_indices(C.shape[1])
-    return L[:, iu[0], iu[1]]
+from _analysis_common import le_feats  # noqa: E402
 
 
 def cov(seg):

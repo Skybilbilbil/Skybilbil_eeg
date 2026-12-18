@@ -1,7 +1,6 @@
 """固定共享 MAtt 特征，比较九人六个类别对的阈值、分类方向及标准化。"""
 import argparse
 import csv
-import hashlib
 import itertools
 import json
 from pathlib import Path
@@ -20,8 +19,7 @@ CLASSES = ('left_hand', 'right_hand', 'feet', 'tongue')
 ARMS = ('shared', 'personal_threshold', 'personal_lda', 'personal_scaled_lda')
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+from _analysis_common import digest  # noqa: E402
 
 
 def write_json(path, content):

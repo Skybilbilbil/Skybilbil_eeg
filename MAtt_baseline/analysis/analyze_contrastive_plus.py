@@ -19,11 +19,7 @@ OUT = BASE / 'results' / 'contrastive_repr'
 TASK = ED.TASK; SUBS = ['S%02d' % i for i in range(1, 10)]
 DEV = 'cuda' if torch.cuda.is_available() else 'cpu'
 
-def spdvec(M):
-    iu = np.triu_indices(22); v = M[iu].copy(); v[iu[0] != iu[1]] *= np.sqrt(2); return v
-def le(A):
-    w, V = np.linalg.eigh(A.astype(np.float64)); w = np.maximum(w, 1e-12)
-    return np.stack([spdvec((V[i]*np.log(w[i])) @ V[i].T) for i in range(len(A))])
+from _analysis_common import le22 as le  # noqa: E402
 class Enc(nn.Module):
     def __init__(s, d_in=253, d=256, z=64):
         super().__init__()

@@ -3,7 +3,6 @@
 只读取既有预测和数据标记，所有分类结果均来自已完成的运行。
 """
 import csv
-import hashlib
 import json
 from pathlib import Path
 
@@ -17,8 +16,7 @@ RAW = Path.home() / 'mne_data/MNE-bnci-data/~bci/database/001-2014'
 SEEDS = (42, 2024, 7)
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+from _analysis_common import digest  # noqa: E402
 
 
 def artifact_comparison(correct, flagged, subjects, labels):

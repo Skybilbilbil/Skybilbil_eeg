@@ -25,14 +25,7 @@ SUBJ = [f'S{i+1:02d}' for i in range(9)]
 LOW, HIGH = [1, 3, 4, 5], [0, 2, 6, 7, 8]
 
 
-from _analysis_common import grp  # noqa: E402
-
-
-def score(p, y, sb):
-    ok = p.argmax(1) == y
-    ps = {SUBJ[i]: float(ok[sb == i].mean()) for i in range(9)}
-    l4, h5 = grp(ps)
-    return float(ok.mean()), l4, h5, ps
+from _analysis_common import score  # noqa: E402
 
 
 def main():

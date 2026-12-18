@@ -4,7 +4,6 @@
 模板作为对照。沿用共享模型训练/验证索引，先冻结全部选择再评价E。
 """
 import argparse
-import hashlib
 import itertools
 import json
 from pathlib import Path
@@ -31,8 +30,7 @@ ARMS = ('own', 'fixed10', 'spatial_shuffle', 'donor')
 GAINS = (0., .25, .5, 1., 2.)
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+from _analysis_common import digest  # noqa: E402
 
 
 def load_T(subject):

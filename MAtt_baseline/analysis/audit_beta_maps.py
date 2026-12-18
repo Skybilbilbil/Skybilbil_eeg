@@ -1,6 +1,5 @@
 """Audit reproducible beta task maps as corrections to frozen shared probabilities."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -22,8 +21,7 @@ SOURCES = ("own", "other8", "donor")
 CLASSES = ("left_hand", "right_hand", "feet", "tongue")
 
 
-def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+from _analysis_common import digest  # noqa: E402
 
 
 def write_json(path, value):

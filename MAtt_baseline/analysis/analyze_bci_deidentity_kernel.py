@@ -32,11 +32,7 @@ OUT = BASE / 'results' / 'bci_deidentity_kernel'
 TASK = (375, 1126)          # cue 后 0.5s 起至 epoch 末尾（analyze_individual_diff 同口径）
 
 
-def cov_tn(S):
-    s = S.astype(np.float64)
-    s = s - s.mean(axis=2, keepdims=True)
-    C = np.einsum('nct,ndt->ncd', s, s) / s.shape[-1]
-    return C / (np.trace(C, axis1=1, axis2=2)[:, None, None] + 1e-30)
+from _analysis_common import cov_tn_eps as cov_tn  # noqa: E402
 
 
 def le_feats(C):

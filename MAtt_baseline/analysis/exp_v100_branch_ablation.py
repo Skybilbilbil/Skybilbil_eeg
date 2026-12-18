@@ -22,8 +22,7 @@ ORIGINAL_WEIGHTS = np.array([0.15, 0.60, 0.25])
 GRID = np.arange(21) / 20.0
 
 
-def nll(y, probability):
-    return float(-np.log(probability[np.arange(len(y)), y].clip(1e-15)).mean())
+from _analysis_common import nll  # noqa: E402
 
 
 def summarize(y, probability, people):

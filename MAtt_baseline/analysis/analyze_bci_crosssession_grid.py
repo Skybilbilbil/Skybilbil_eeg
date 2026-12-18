@@ -54,10 +54,7 @@ def split_by_session(X, y, sess, vr=0.25, rs=42, others=None):
     return ret
 
 
-def cov_tn(S):
-    s = S.astype(np.float64); s = s - s.mean(axis=2, keepdims=True)
-    C = np.einsum('nct,ndt->ncd', s, s) / s.shape[-1]
-    return C / (np.trace(C, axis1=1, axis2=2)[:, None, None] + 1e-30)
+from _analysis_common import cov_tn_eps as cov_tn  # noqa: E402
 
 
 def isqrtm(R):

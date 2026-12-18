@@ -5,7 +5,6 @@
 """
 import argparse
 import copy
-import hashlib
 import itertools
 import json
 import time
@@ -34,8 +33,7 @@ TARGET_PATIENCE = 40
 GAINS = (0., .25, .5, 1., 2., 4., 8., 16.)
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+from _analysis_common import digest  # noqa: E402
 
 
 class TransferModel(torch.nn.Module):

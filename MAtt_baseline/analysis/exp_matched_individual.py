@@ -1,7 +1,6 @@
 """Fit the project's individual MAtt comparator on exactly the shared T split."""
 import argparse
 from copy import deepcopy
-import hashlib
 import json
 from pathlib import Path
 
@@ -17,8 +16,7 @@ RES = Path(__file__).resolve().parents[1]/"results"
 OUT = RES/"matched_individual"
 
 
-def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+from _analysis_common import digest as sha  # noqa: E402
 
 
 def main(seed):

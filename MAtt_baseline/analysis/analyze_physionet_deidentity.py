@@ -45,19 +45,7 @@ FS = 160 // RESAMPLE
 T0_SEC, T1_SEC = 1.0, 10.0         # analyze_physionet_adapt.TASK 同口径
 
 
-def cov(seg):
-    s = seg - seg.mean(axis=2, keepdims=True)
-    return np.einsum('nct,ndt->ncd', s, s) / seg.shape[-1]
-
-
-def le_feats(C):
-    """trace 归一 → logm → 上三角（253 维），与 gap 脚本 C2 一致。"""
-    C = C / (np.trace(C, axis1=1, axis2=2)[:, None, None] + 1e-30)
-    w, V = np.linalg.eigh(C)
-    w = np.clip(w, 1e-12, None)
-    L = (V * np.log(w)[:, None, :]) @ np.transpose(V, (0, 2, 1))
-    iu = np.triu_indices(C.shape[1])
-    return L[:, iu[0], iu[1]]
+from _analysis_common import cov_seg as cov, le_feats  # noqa: E402
 
 
 def main():

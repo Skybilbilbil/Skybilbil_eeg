@@ -17,7 +17,6 @@ E 历史上被反复查看，本分析为描述性/探索性，不构成独立�
 只写 results/sensor_band_contrasts/。
 """
 import argparse
-import hashlib
 import itertools
 import json
 import sys
@@ -53,8 +52,7 @@ def write_json(path, value):
                     encoding='utf-8')
 
 
-def sha256(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+from _analysis_common import digest as sha256  # noqa: E402
 
 
 def load_session(subject, part):

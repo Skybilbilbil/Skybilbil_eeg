@@ -1,7 +1,6 @@
 """Apply the fixed measurement readout to the ZJU-MI-EEG MI4 calibration recordings."""
 
 import argparse
-import hashlib
 import io
 import json
 from pathlib import Path
@@ -22,8 +21,7 @@ AUTHORIZED_TRIALS = 240
 EEG_OFFSET = 200
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+from _analysis_common import digest  # noqa: E402
 
 
 def calibration_path(folder, person, day):

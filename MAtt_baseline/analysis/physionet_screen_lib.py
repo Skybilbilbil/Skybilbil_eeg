@@ -18,9 +18,7 @@ REST = (0, 160)      # [-1,0) s @160Hz
 TASK = (160, 10**9)  # [0,3.5) s, 由 T 截断
 
 
-def _cov(seg):
-    s = seg - seg.mean(axis=2, keepdims=True)
-    return np.einsum('nct,ndt->ncd', s, s) / seg.shape[-1]
+from _analysis_common import cov_seg as _cov  # noqa: E402
 
 
 def trial_erd_scores(X):

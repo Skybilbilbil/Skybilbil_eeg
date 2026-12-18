@@ -11,7 +11,6 @@
 """
 import argparse
 import copy
-import hashlib
 import itertools
 import json
 import time
@@ -39,8 +38,7 @@ NPZ = [RES / 'mixopt_d12' / f'pred_{s}.npz' for s in (42, 2024, 7)] + \
       [RES / 'mixopt_d18pred' / f'pred_{s}.npz' for s in (42, 2024, 7)]
 
 
-def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+from _analysis_common import digest  # noqa: E402
 
 
 def load(subject, part):

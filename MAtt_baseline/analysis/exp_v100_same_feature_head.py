@@ -24,8 +24,7 @@ TEMPLATE_LAMBDAS = (0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 10.0)
 LOWRANK_LAMBDAS = (0.001, 0.003, 0.01, 0.03, 0.1, 1.0)
 
 
-def nll(y, probability):
-    return float(-np.log(probability[np.arange(len(y)), y].clip(1e-15)).mean())
+from _analysis_common import nll  # noqa: E402
 
 
 def summarize(y, probability, people, base=None):

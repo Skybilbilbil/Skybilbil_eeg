@@ -1,6 +1,5 @@
 """Check complementary errors and matched fusion-weight selection on archived IV-2a trials."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -12,8 +11,7 @@ HYBRID = ROOT / "matched_hybrid"
 OUT = ROOT / "fusion_complementarity"
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+from _analysis_common import digest  # noqa: E402
 
 
 def predictions(day):

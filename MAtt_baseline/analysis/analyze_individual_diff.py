@@ -59,9 +59,7 @@ def ch_psd(seg):
     return f, P.mean(axis=0)
 
 
-def cov(seg):
-    s = seg - seg.mean(axis=2, keepdims=True)
-    return np.einsum('nct,ndt->ncd', s, s) / seg.shape[-1]
+from _analysis_common import cov_seg as cov  # noqa: E402
 
 
 def eff_rank(C):

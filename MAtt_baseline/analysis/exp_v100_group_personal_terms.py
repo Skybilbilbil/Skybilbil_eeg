@@ -23,8 +23,7 @@ PEOPLE = np.repeat(np.arange(9), 288)
 LAMBDAS = (0.25, 0.50, 0.75, 1.00)
 
 
-def nll(y, probability):
-    return float(-np.log(probability[np.arange(len(y)), y].clip(1e-15)).mean())
+from _analysis_common import nll  # noqa: E402
 
 
 def fit_temperature(score, y):

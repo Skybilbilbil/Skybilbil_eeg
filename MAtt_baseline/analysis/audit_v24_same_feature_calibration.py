@@ -1,6 +1,5 @@
 """把第 4 章同定义的四类方向送入第 5 章固定双分支，检验材料的额外作用。"""
 import argparse
-import hashlib
 from itertools import product
 import json
 from pathlib import Path
@@ -29,8 +28,7 @@ def dump(path, data):
         stream.write(chr(10))
 
 
-def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+from _analysis_common import digest as sha  # noqa: E402
 
 
 def get_features(raw, aligned, model):
