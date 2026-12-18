@@ -36,14 +36,7 @@ def test_split(X_all):
     return ret[4], ret[5], ret[8]
 
 
-def accs(net, x_t, y_np, sub_te):
-    net.eval()
-    with torch.no_grad():
-        pred = net(x_t).argmax(1).cpu().numpy()
-    ok = pred == y_np
-    per = {f'S{s+1:02d}': round(float(ok[sub_te == s].mean()), 4)
-           for s in range(9) if (sub_te == s).sum() > 0}
-    return round(float(ok.mean()), 4), per
+from _analysis_common import accs  # noqa: E402
 
 
 def paired(d):

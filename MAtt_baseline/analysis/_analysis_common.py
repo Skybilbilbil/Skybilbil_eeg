@@ -209,6 +209,27 @@ def pack_scores(ok, sub):
             'per_subject': per}
 
 
+def embed(enc, X):
+    import torch
+    dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+    enc.eval()
+    out = []
+    with torch.no_grad():
+        for i in range(0, len(X), 1024):
+            out.append(enc(torch.tensor(X[i:i + 1024], dtype=torch.float32).to(dev)).cpu().numpy())
+    return np.concatenate(out, 0)
+
+
+def accs(net, x_t, y_np, sub_te):
+    import torch
+    net.eval()
+    with torch.no_grad():
+        pred = net(x_t).argmax(1).cpu().numpy()
+    ok = pred == y_np
+    per = {f'S{s + 1:02d}': round(float(ok[sub_te == s].mean()), 4) for s in range(9) if (sub_te == s).sum() > 0}
+    return round(float(ok.mean()), 4), per
+
+
 # Aliases used by some analysis scripts.
 grp = group
 bandpass = bp

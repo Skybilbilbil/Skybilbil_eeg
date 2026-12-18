@@ -39,7 +39,7 @@ WIN_A = (375, 750)
 WIN_B = (751, 1126)
 
 
-from _analysis_common import le22 as le  # noqa: E402
+from _analysis_common import le22 as le, embed  # noqa: E402
 
 
 class Enc(nn.Module):
@@ -107,13 +107,6 @@ def train_enc(X1, X2, y=None, mode='ntxent', epochs=120, bs=512, lr=1e-3, seed=0
     return enc
 
 
-def embed(enc, X):
-    enc.eval()
-    out = []
-    with torch.no_grad():
-        for i in range(0, len(X), 1024):
-            out.append(enc(torch.tensor(X[i:i + 1024], dtype=torch.float32).to(DEV)).cpu().numpy())
-    return np.concatenate(out, 0)
 
 
 def main():

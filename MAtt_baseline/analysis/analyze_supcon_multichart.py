@@ -24,7 +24,7 @@ OUT = BASE / 'results' / 'supcon_multichart'
 TASK = ED.TASK; SUBS = ['S%02d' % i for i in range(1, 10)]
 DEV = 'cuda' if torch.cuda.is_available() else 'cpu'
 
-from _analysis_common import le22 as le  # noqa: E402
+from _analysis_common import le22 as le, embed  # noqa: E402
 class Enc(nn.Module):
     def __init__(s, d_in=253, d=256, z=64):
         super().__init__()
@@ -55,12 +55,6 @@ def train_supcon(X1, X2, y, tau=0.1, d=256, z=64, epochs=200, bs=512, lr=1e-3, s
             loss = supcon_loss(torch.cat([za,zb],0), torch.cat([yt[idx],yt[idx]],0), tau)
             opt.zero_grad(); loss.backward(); opt.step()
     return enc
-def embed(enc, X):
-    enc.eval(); out=[]
-    with torch.no_grad():
-        for i in range(0, len(X), 1024):
-            out.append(enc(torch.tensor(X[i:i+1024], dtype=torch.float32).to(DEV)).cpu().numpy())
-    return np.concatenate(out,0)
 
 sd,_ = load_preprocessed_dataset(str(PKL))
 X = np.concatenate([s[0] for s in sd],0).astype(np.float64)
