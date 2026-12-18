@@ -15,14 +15,12 @@ from pathlib import Path
 import numpy as np
 import torch
 import torch.nn as nn
-from scipy import io
 from sklearn.model_selection import train_test_split
 
 BASE = Path('/home/lenovo/EEG_Analysis/Riemannian_Trajectories')
 sys.path.insert(0, str(BASE / 'MAtt_baseline'))
 sys.path.insert(0, str(BASE / 'preprocess'))
 from utils.functions import build_matt_model          # noqa: E402
-from alignment import compute_ea_matrix_from_numpy, apply_ea_to_numpy  # noqa: E402
 
 DEV = 'cuda' if torch.cuda.is_available() else 'cpu'
 DATA = BASE / 'saved_data' / 'matt_official_data' / 'data' / 'BCICIV_2a_mat'
@@ -30,18 +28,7 @@ ARGS = dict(n_classes=4, d_attn_in=20, d_attn_out=18, local_radius=6,
             anchor_stride=None, n_heads=1, dropout=0.3, conv2_separable=False)
 
 
-def load_ea():
-    per = []
-    for s in range(1, 10):
-        Xs, ys = [], []
-        for part, xk, yk in (('T', 'x_train', 'y_train'), ('E', 'x_test', 'y_test')):
-            m = io.loadmat(str(DATA / ('BCIC_S%02d_%s.mat' % (s, part))))
-            Xs.append(np.asarray(m[xk], dtype=np.float64))
-            ys.append(np.asarray(m[yk]).reshape(-1).astype(np.int64))
-        X = np.concatenate(Xs, 0)
-        per.append((apply_ea_to_numpy(X, compute_ea_matrix_from_numpy(X)),
-                    np.concatenate(ys, 0)))
-    return per
+from _analysis_common import load_official_ea as load_ea  # noqa: E402
 
 
 def augment(x, rng, shift=True, noise=True, chdrop=True):

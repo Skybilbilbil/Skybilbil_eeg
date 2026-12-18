@@ -45,7 +45,7 @@ SEEDS = [int(x) for x in os.environ.get('SEEDS', '42,2024,7').split(',')]
 LOW, HIGH = [1, 3, 4, 5], [0, 2, 6, 7, 8]
 
 
-from _analysis_common import cov_tn, bp, load_split  # noqa: E402
+from _analysis_common import cov_tn, bp, load_split, sc3_idx as sc  # noqa: E402
 
 
 def logvec(C):
@@ -56,13 +56,6 @@ def logvec(C):
     v = L[:, iu[0], iu[1]].copy()
     v[:, iu[0] != iu[1]] *= np.sqrt(2)
     return v
-
-
-def sc(ok, sb):
-    per = {i: float(ok[sb == i].mean()) for i in range(9)}
-    return (float(ok.mean()),
-            float(np.mean([per[i] for i in LOW])),
-            float(np.mean([per[i] for i in HIGH])))
 
 
 def main():

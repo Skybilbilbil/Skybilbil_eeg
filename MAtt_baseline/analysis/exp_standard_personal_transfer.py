@@ -33,7 +33,7 @@ TARGET_PATIENCE = 40
 GAINS = (0., .25, .5, 1., 2., 4., 8., 16.)
 
 
-from _analysis_common import digest  # noqa: E402
+from _analysis_common import digest, nll_prob as nll  # noqa: E402
 
 
 class TransferModel(torch.nn.Module):
@@ -47,10 +47,6 @@ class TransferModel(torch.nn.Module):
         if count == 1:
             values = values.repeat(2, 1, 1, 1)
         return self.matt(self.gate(values))[:count]
-
-
-def nll(probability, labels):
-    return float(-np.log(np.maximum(probability[np.arange(len(labels)), labels], 1e-15)).mean())
 
 
 def check_inputs():

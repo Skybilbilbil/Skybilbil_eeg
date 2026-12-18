@@ -37,22 +37,7 @@ MODELS = {'baseline': ('verify_samepool_70_15_15', 'verify70', 'in', False),
           'nbncw': ('nbncw_s42', 'nbncw42', 'bn', True)}
 
 
-from _analysis_common import cov_tn  # noqa: E402
-
-
-def spdvec(M):
-    d = M.shape[-1]
-    iu = np.triu_indices(d)
-    v = M[:, iu[0], iu[1]].copy()
-    v[:, iu[0] != iu[1]] *= np.sqrt(2)
-    return v
-
-
-def logvec(C):
-    w, V = np.linalg.eigh(C.astype(np.float64))
-    w = np.maximum(w, 1e-12)
-    L = np.einsum('nij,nj,nkj->nik', V, np.log(w), V)
-    return spdvec(L)
+from _analysis_common import cov_tn, logvec_batch as logvec  # noqa: E402
 
 
 def shared_lda(Ftr, ytr, Fte, yte, sub_te):

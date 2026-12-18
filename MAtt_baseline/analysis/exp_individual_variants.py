@@ -12,7 +12,6 @@ import numpy as np
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE)); sys.path.insert(0, str(BASE.parent/'preprocess'))
 import torch, torch.nn as nn
-from utils.dataset import load_preprocessed_dataset, split_train_valid_test
 from mAtt.mAtt import _SparseAttentionBase
 
 DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -21,13 +20,7 @@ CUE = 250
 log = lambda *a: print(*a, flush=True)
 
 
-def load_split():
-    data,_ = load_preprocessed_dataset(str(BASE.parent/'saved_data'/'preprocessed_data_bci2a_raw_ica.pkl'))
-    X = np.concatenate([data[s][0] for s in range(len(data))],axis=0)
-    y = np.concatenate([data[s][1] for s in range(len(data))],axis=0)
-    sub = np.concatenate([np.full(len(data[s][1]),s,dtype=np.int64) for s in range(len(data))])
-    o = split_train_valid_test(X,y,train_ratio=.70,valid_ratio=.15,random_state=42,others=[sub])
-    return (o[0],o[1],o[6]), (o[2],o[3],o[7]), (o[4],o[5],o[8])
+from _analysis_common import load_all_pkl as load_split  # noqa: E402
 
 
 def make_net(cfg, n_subj=9):

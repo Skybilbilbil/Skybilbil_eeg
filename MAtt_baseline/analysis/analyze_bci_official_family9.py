@@ -20,11 +20,7 @@ D18 = [(RES / 'mixopt_d18pred' / f'pred_{s}.npz') for s in (42, 2024, 7)]
 LOW, HIGH = [1, 3, 4, 5], [0, 2, 6, 7, 8]
 
 
-def sc(ok, sb):
-    per = {i: float(ok[sb == i].mean()) for i in range(9)}
-    return (float(ok.mean()),
-            float(np.mean([per[i] for i in LOW])),
-            float(np.mean([per[i] for i in HIGH])))
+from _analysis_common import sc3_idx as sc  # noqa: E402
 
 
 def main():

@@ -38,7 +38,7 @@ TASK_PKL = (375, 1126)      # pkl 250Hz: cue+1.5s -> 末尾(与 ceiling_decompos
 WIN_OFF = (124, 562)        # 官方模型同款输入窗 x[:,:,:,124:562]
 
 
-from _analysis_common import cov_tn, logvec, group, bandpass  # noqa: E402
+from _analysis_common import cov_tn, logvec, group, bandpass, load_official_ea as load_official  # noqa: E402
 
 
 def shared_lda(Ftr, ytr, Fte, yte, sub_te):
@@ -62,20 +62,6 @@ def selfcheck_pkl():
     print('[自检 pkl] 共享 LDA = %.2f%%  (低四 %.1f / 高五 %.1f)  期望 62.9'
           % (100 * ov, 100 * lo, 100 * hi), flush=True)
     return {'pooled': ov, 'per_subject': per, 'low4': lo, 'high5': hi, 'expect': 0.629}
-
-
-def load_official():
-    per = []
-    for s in range(1, 10):
-        Xs, ys = [], []
-        for part, xk, yk in (('T', 'x_train', 'y_train'), ('E', 'x_test', 'y_test')):
-            m = io.loadmat(str(DATA / ('BCIC_S%02d_%s.mat' % (s, part))))
-            Xs.append(np.asarray(m[xk], dtype=np.float64))
-            ys.append(np.asarray(m[yk]).reshape(-1).astype(np.int64))
-        X = np.concatenate(Xs, 0)
-        per.append((apply_ea_to_numpy(X, compute_ea_matrix_from_numpy(X)),
-                    np.concatenate(ys, 0)))
-    return per
 
 
 def arm(X, y, sub, tag):

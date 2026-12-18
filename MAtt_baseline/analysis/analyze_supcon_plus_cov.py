@@ -55,12 +55,7 @@ class Proj(nn.Module):
         return self.net(x)
 
 
-def pack(ok, sub):
-    per = {SUBJ[i]: float(ok[sub == i].mean()) for i in range(9)}
-    return {'pooled': float(ok.mean()),
-            'low4': float(np.mean([per[SUBJ[i]] for i in LOW])),
-            'high5': float(np.mean([per[SUBJ[i]] for i in HIGH])),
-            'per_subject': per}
+from _analysis_common import pack_scores as pack  # noqa: E402
 
 
 def fit_eval(Ftr, Fte, ytr, yte, sub_tr, sub_te):

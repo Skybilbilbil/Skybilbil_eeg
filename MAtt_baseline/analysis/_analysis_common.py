@@ -126,6 +126,89 @@ def le_feats(C):
     return L[:, iu[0], iu[1]]
 
 
+def load_official_ea():
+    per = []
+    for s in range(1, 10):
+        Xs, ys = [], []
+        for part, xk, yk in (('T', 'x_train', 'y_train'), ('E', 'x_test', 'y_test')):
+            m = io.loadmat(str(DATA / ('BCIC_S%02d_%s.mat' % (s, part))))
+            Xs.append(np.asarray(m[xk], dtype=np.float64))
+            ys.append(np.asarray(m[yk]).reshape(-1).astype(np.int64))
+        X = np.concatenate(Xs, 0)
+        per.append((apply_ea_to_numpy(X, compute_ea_matrix_from_numpy(X)),
+                    np.concatenate(ys, 0)))
+    return per
+
+
+def load_all_pkl():
+    from utils.dataset import load_preprocessed_dataset, split_train_valid_test
+    data, _ = load_preprocessed_dataset(str(ROOT / 'saved_data' / 'preprocessed_data_bci2a_raw_ica.pkl'))
+    X = np.concatenate([data[s][0] for s in range(len(data))], axis=0)
+    y = np.concatenate([data[s][1] for s in range(len(data))], axis=0)
+    sub = np.concatenate([np.full(len(data[s][1]), s, dtype=np.int64) for s in range(len(data))])
+    o = split_train_valid_test(X, y, train_ratio=0.70, valid_ratio=0.15, random_state=42, others=[sub])
+    return (o[0], o[1], o[6]), (o[2], o[3], o[7]), (o[4], o[5], o[8])
+
+
+def med2(F, n=800, seed=1):
+    r = np.random.default_rng(seed).choice(len(F), min(n, len(F)), replace=False)
+    d2 = ((F[r][:, None, :] - F[r][None, :, :]) ** 2).sum(-1)
+    return float(np.median(d2[np.triu_indices(len(r), 1)]))
+
+
+def softmax(z):
+    z = z - z.max(1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(1, keepdims=True)
+
+
+def isqrtm(R):
+    w, V = np.linalg.eigh(R)
+    return (V / np.sqrt(np.maximum(w, 1e-12))) @ V.T
+
+
+def tangent_at(C, Ris):
+    M = Ris @ C @ Ris
+    w, V = np.linalg.eigh(M)
+    L = (V * np.log(np.clip(w, 1e-12, None))) @ V.T
+    iu = np.triu_indices(C.shape[0])
+    return L[iu]
+
+
+def sc3_idx(ok, sb):
+    per = {i: float(ok[sb == i].mean()) for i in range(9)}
+    return (float(ok.mean()),
+            float(np.mean([per[i] for i in LOW])),
+            float(np.mean([per[i] for i in HIGH])))
+
+
+def spdvec_batch(M):
+    d = M.shape[-1]
+    iu = np.triu_indices(d)
+    v = M[:, iu[0], iu[1]].copy()
+    v[:, iu[0] != iu[1]] *= np.sqrt(2)
+    return v
+
+
+def logvec_batch(C):
+    w, V = np.linalg.eigh(C.astype(np.float64))
+    w = np.maximum(w, 1e-12)
+    L = np.einsum('nij,nj,nkj->nik', V, np.log(w), V)
+    return spdvec_batch(L)
+
+
+def nll_prob(probability, labels):
+    return float(-np.log(np.maximum(probability[np.arange(len(labels)), labels], 1e-15)).mean())
+
+
+def pack_scores(ok, sub):
+    per = {SUBJ[i]: float(ok[sub == i].mean()) for i in range(9)}
+    return {'pooled': float(ok.mean()),
+            'low4': float(np.mean([per[SUBJ[i]] for i in LOW])),
+            'high5': float(np.mean([per[SUBJ[i]] for i in HIGH])),
+            'per_subject': per}
+
+
 # Aliases used by some analysis scripts.
 grp = group
 bandpass = bp

@@ -60,21 +60,7 @@ def split_by_session(X, y, sess, valid_ratio=0.25, random_state=42, others=None)
     return ret
 
 
-from _analysis_common import cov_tn_eps as cov_tn  # noqa: E402
-
-
-def isqrtm(R):
-    w, V = np.linalg.eigh(R)
-    return (V / np.sqrt(np.maximum(w, 1e-12))) @ V.T
-
-
-def tangent_at(C, Ris):
-    """在参考点 R 处展开：logm(R^{-1/2} C R^{-1/2}) 上三角。"""
-    M = Ris @ C @ Ris
-    w, V = np.linalg.eigh(M)
-    L = (V * np.log(np.clip(w, 1e-12, None))) @ V.T
-    iu = np.triu_indices(C.shape[0])
-    return L[iu]
+from _analysis_common import cov_tn_eps as cov_tn, isqrtm, tangent_at, med2, softmax  # noqa: E402
 
 
 def multichart(Cs, refs):
@@ -84,18 +70,6 @@ def multichart(Cs, refs):
         Ris = isqrtm(R)
         out.append(np.stack([tangent_at(c, Ris) for c in Cs]))
     return np.concatenate(out, axis=1)
-
-
-def med2(F, n=800, seed=1):
-    r = np.random.default_rng(seed).choice(len(F), min(n, len(F)), replace=False)
-    d2 = ((F[r][:, None, :] - F[r][None, :, :]) ** 2).sum(-1)
-    return float(np.median(d2[np.triu_indices(len(r), 1)]))
-
-
-def softmax(z):
-    z = z - z.max(1, keepdims=True)
-    e = np.exp(z)
-    return e / e.sum(1, keepdims=True)
 
 
 def main():

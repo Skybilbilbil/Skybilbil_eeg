@@ -8,7 +8,6 @@ import torch
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score
-from utils.dataset import load_preprocessed_dataset, split_train_valid_test
 from utils.functions import build_matt_model
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 WIN, STEP = 375, 187
@@ -17,13 +16,7 @@ CKPTS = [('seed42', BASE/'results/verify_samepool_70_15_15/verify70_cross_mix_be
          ('seed7', BASE/'results/verify70_seed7/v70s7_cross_mix_best_acc.pt')]
 RECORDED = {'seed42': 56.17, 'seed2024': 54.24, 'seed7': 55.91}
 
-def load_all():
-    data, _ = load_preprocessed_dataset(str(BASE.parent/'saved_data'/'preprocessed_data_bci2a_raw_ica.pkl'))
-    X = np.concatenate([data[s][0] for s in range(len(data))], axis=0)
-    y = np.concatenate([data[s][1] for s in range(len(data))], axis=0)
-    sub = np.concatenate([np.full(len(data[s][1]), s, dtype=np.int64) for s in range(len(data))])
-    o = split_train_valid_test(X, y, train_ratio=0.70, valid_ratio=0.15, random_state=42, others=[sub])
-    return (o[0],o[1],o[6]), (o[2],o[3],o[7]), (o[4],o[5],o[8])
+from _analysis_common import load_all_pkl as load_all  # noqa: E402
 
 def build_net():
     return build_matt_model(WIN, STEP, {'n_classes':4,'d_attn_in':8,'d_attn_out':8,'local_radius':6,

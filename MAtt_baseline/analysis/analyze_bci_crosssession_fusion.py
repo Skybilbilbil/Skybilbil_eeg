@@ -65,7 +65,7 @@ def split_by_session(X, y, sess, valid_ratio=0.25, random_state=42, others=None)
     return ret
 
 
-from _analysis_common import cov_tn_eps as cov_tn  # noqa: E402
+from _analysis_common import cov_tn_eps as cov_tn, med2, softmax  # noqa: E402
 
 
 def le_feats(C):
@@ -74,18 +74,6 @@ def le_feats(C):
     L = (V * np.log(w)[:, None, :]) @ np.transpose(V, (0, 2, 1))
     iu = np.triu_indices(C.shape[1])
     return L[:, iu[0], iu[1]]
-
-
-def med2(F, n=800, seed=1):
-    r = np.random.default_rng(seed).choice(len(F), min(n, len(F)), replace=False)
-    d2 = ((F[r][:, None, :] - F[r][None, :, :]) ** 2).sum(-1)
-    return float(np.median(d2[np.triu_indices(len(r), 1)]))
-
-
-def softmax(z):
-    z = z - z.max(1, keepdims=True)
-    e = np.exp(z)
-    return e / e.sum(1, keepdims=True)
 
 
 def main():

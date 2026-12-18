@@ -30,7 +30,7 @@ ARMS = ('own', 'fixed10', 'spatial_shuffle', 'donor')
 GAINS = (0., .25, .5, 1., 2.)
 
 
-from _analysis_common import digest  # noqa: E402
+from _analysis_common import digest, nll_prob as loss  # noqa: E402
 
 
 def load_T(subject):
@@ -67,10 +67,6 @@ def material_scores(features, payload):
 def adjust(base_probability, features, payload, gain):
     scores = material_scores(features, payload) / payload['score_scale']
     return softmax(np.log(np.maximum(base_probability, 1e-15)) + gain * scores, axis=1)
-
-
-def loss(probability, labels):
-    return float(-np.log(np.maximum(probability[np.arange(len(labels)), labels], 1e-15)).mean())
 
 
 def shared_model():

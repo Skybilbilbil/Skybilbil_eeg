@@ -33,31 +33,11 @@ NPZ = [(RES / 'mixopt_d12' / f'pred_{s}.npz') for s in (42, 2024, 7)] + \
 LOW, HIGH = [1, 3, 4, 5], [0, 2, 6, 7, 8]
 
 
-from _analysis_common import cov_tn, bp, load_split  # noqa: E402
-
-
-def isqrtm(R):
-    w, V = np.linalg.eigh(R)
-    return (V / np.sqrt(np.maximum(w, 1e-12))) @ V.T
-
-
-def tangent_at(C, Ris):
-    M = Ris @ C @ Ris
-    w, V = np.linalg.eigh(M)
-    L = (V * np.log(np.clip(w, 1e-12, None))) @ V.T
-    iu = np.triu_indices(C.shape[0])
-    return L[iu]
+from _analysis_common import cov_tn, bp, load_split, isqrtm, tangent_at, sc3_idx as sc  # noqa: E402
 
 
 def multichart(Cs, refs):
     return np.concatenate([np.stack([tangent_at(c, isqrtm(R)) for c in Cs]) for R in refs], 1)
-
-
-def sc(ok, sb):
-    per = {i: float(ok[sb == i].mean()) for i in range(9)}
-    return (float(ok.mean()),
-            float(np.mean([per[i] for i in LOW])),
-            float(np.mean([per[i] for i in HIGH])))
 
 
 def main():

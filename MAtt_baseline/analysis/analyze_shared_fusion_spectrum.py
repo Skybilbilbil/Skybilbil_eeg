@@ -35,7 +35,7 @@ TARGETS = ('fused', 'family')
 LOW = np.array([s in (2, 4, 5, 6) for s in SUBJECTS])
 
 
-from _analysis_common import digest  # noqa: E402
+from _analysis_common import digest, nll_prob as loss  # noqa: E402
 
 
 def write_json(path, value):
@@ -48,10 +48,6 @@ def load(subject, part):
     key = {'T': ('x_train', 'y_train'), 'E': ('x_test', 'y_test')}[part]
     data = loadmat(DATA / f'BCIC_S{subject:02d}_{part}.mat', variable_names=list(key))
     return data[key[0]].astype(np.float64), data[key[1]].reshape(-1).astype(np.int64)
-
-
-def loss(probability, labels):
-    return float(-np.log(np.maximum(probability[np.arange(len(labels)), labels], 1e-15)).mean())
 
 
 def validation_fold():
